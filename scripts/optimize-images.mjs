@@ -12,6 +12,7 @@ const maxWidth = [
   ['logo-dark', 512],
   ['site-', 1280],
   ['og-image', 1200],
+  ['tapsy-card', 1050],
 ]
 
 const files = (await readdir(dir)).filter((f) => /\.(png|jpe?g)$/i.test(f))

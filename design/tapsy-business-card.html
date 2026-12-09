@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tapsy NFC business card (front + back)</title>
+<!--
+  Tapsy NFC business card, front and back.
+  Size: CR80 card 85.6 × 54 mm + 3 mm bleed on every side = 91.6 × 60 mm.
+  At 300 dpi that is 1082 × 709 px (the canvas below). Export at 2× for 600 dpi.
+  - Red dashed line  = trim (where the card is cut). Hidden in exports.
+  - Blue dashed line = safe zone: keep text and QR inside it. Hidden in exports.
+  Edit text right here, then re-export (see README in this folder).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111;
+    --off: #FAFAFA;
+    --mute-dark: #A3A3A3;
+    --mute-light: #555555;
+    --pink: #FF5C9A;
+    --ig: linear-gradient(90deg, #E8308C 0%, #F7317B 35%, #FD5949 70%, #FCAF45 100%);
+    --bleed: 35px;   /* 3 mm */
+    --safe: 71px;    /* bleed + 3 mm */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #2a2a2a; font-family: Inter, system-ui, sans-serif; padding: 40px; display: flex; flex-direction: column; gap: 40px; align-items: flex-start; }
+  body.export { padding: 0; gap: 0; background: transparent; }
+  .label { color: #bbb; font-size: 14px; font-weight: 600; }
+  body.export .label, body.export .guide { display: none; }
+
+  .face { position: relative; width: 1082px; height: 709px; overflow: hidden; }
+  .guide { position: absolute; pointer-events: none; z-index: 50; }
+  .guide.trim { inset: var(--bleed); border: 2px dashed rgba(255, 60, 60, .8); border-radius: 37px; }
+  .guide.safe { inset: var(--safe); border: 2px dashed rgba(60, 140, 255, .7); border-radius: 20px; }
+
+  .wordmark { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
+
+  /* logo mark: white rounded card tilted −10° with NFC arcs */
+  .mark { display: inline-flex; align-items: center; justify-content: center; background: #fff; transform: rotate(-10deg); color: var(--ink); }
+  .mark svg { display: block; }
+
+  /* ───────── FRONT ───────── */
+  #front { background: var(--ink); color: #fff; }
+  #front .glow { position: absolute; inset: 0;
+    background:
+      radial-gradient(520px 420px at 92% 108%, rgba(247, 49, 123, .45), rgba(253, 89, 73, .12) 55%, transparent 75%),
+      radial-gradient(380px 300px at 2% -10%, rgba(232, 48, 140, .18), transparent 70%); }
+  #front .rings { position: absolute; right: -150px; bottom: -190px; width: 620px; height: 620px; }
+  #front .brand { position: absolute; left: calc(var(--safe) + 14px); top: 50%; transform: translateY(-58%); display: flex; flex-direction: column; gap: 26px; }
+  #front .logo { display: flex; align-items: center; gap: 26px; }
+  #front .logo .mark { width: 132px; height: 84px; border-radius: 22px; }
+  #front .logo .wordmark { font-size: 150px; }
+  #front .tagline { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; padding-left: 4px; }
+  #front .tagline span { color: var(--pink); }
+  #front .services { position: absolute; left: calc(var(--safe) + 14px); bottom: calc(var(--safe) + 4px); display: flex; gap: 12px; }
+  #front .chip { border: 2px solid rgba(255,255,255,.18); color: #e5e5e5; border-radius: 999px; padding: 9px 20px; font-size: 21px; font-weight: 600; }
+  #front .tap { position: absolute; right: calc(var(--safe) + 6px); top: calc(var(--safe) + 6px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #front .tap .spot { position: relative; width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  #front .tap .spot::before, #front .tap .spot::after { content: ''; position: absolute; border-radius: 50%; border: 2px solid rgba(255, 92, 154, .55); }
+  #front .tap .spot::before { inset: 0; }
+  #front .tap .spot::after { inset: -22px; border-color: rgba(255, 92, 154, .22); }
+  #front .tap .core { width: 78px; height: 78px; border-radius: 50%; background: var(--ig); display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 10px 30px rgba(247, 49, 123, .45); }
+  #front .tap p { font-size: 19px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-top: 18px; }
+
+  /* ───────── BACK ───────── */
+  #back { background: var(--off); color: var(--ink); }
+  #back .bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--bleed) + 16px); background: var(--ig); }
+  #back .left { position: absolute; left: calc(var(--safe) + 8px); top: var(--safe); bottom: calc(var(--safe) + 14px); width: 520px; display: flex; flex-direction: column; }
+  #back .mini { display: flex; align-items: center; gap: 14px; }
+  #back .mini .mark { width: 58px; height: 37px; border-radius: 10px; background: var(--ink); color: #fff; }
+  #back .mini .wordmark { font-size: 46px; }
+  #back h2 { margin-top: 40px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 66px; line-height: .98; letter-spacing: -0.045em; }
+  #back .sub { margin-top: 18px; font-size: 23px; font-weight: 500; color: var(--mute-light); }
+  #back h2 em { font-style: normal; background: var(--ig); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #back ul { list-style: none; padding: 0; margin-top: auto; display: grid; gap: 14px; }
+  #back li { display: flex; align-items: center; gap: 16px; font-size: 25px; font-weight: 600; }
+  #back li .ic { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+  #back li .ic.ig { background: var(--ig); }
+  #back li .ic.fb { background: #0866FF; }
+  #back li .ic.em { background: var(--ink); }
+  #back .right { position: absolute; right: var(--safe); top: var(--safe); bottom: calc(var(--safe) + 14px); width: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  #back .qrframe { padding: 6px; border-radius: 34px; background: var(--ig); box-shadow: 0 18px 40px rgba(232, 48, 140, .22); }
+  #back .qr { width: 284px; height: 284px; border-radius: 28px; background: #fff; padding: 20px; position: relative; }
+  #back .qr img { width: 100%; height: 100%; display: block; }
+  #back .qr .badge { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 16px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  #back .qr .badge span { width: 50px; height: 50px; border-radius: 13px; background: var(--ig); display: flex; align-items: center; justify-content: center; color: #fff; }
+  #back .scan { font-size: 21px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  #back .tl { font-size: 19px; font-weight: 600; color: var(--mute-light); margin-top: -10px; }
+</style>
+</head>
+<body>
+
+<p class="label">FRONT · 91.6 × 60 mm with bleed (red = trim, blue = safe zone)</p>
+<section class="face" id="front">
+  <div class="glow"></div>
+  <!-- concentric "tap" rings in the corner -->
+  <svg class="rings" viewBox="0 0 620 620" fill="none" aria-hidden="true">
+    <circle cx="310" cy="310" r="120" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
+    <circle cx="310" cy="310" r="190" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
+    <circle cx="310" cy="310" r="260" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>
+    <circle cx="310" cy="310" r="330" stroke="#fff" stroke-opacity=".04" stroke-width="2"/>
+  </svg>
+
+  <div class="brand">
+    <div class="logo">
+      <span class="mark">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7.5a6.5 6.5 0 0 1 0 9"/><path d="M11 4.5a11 11 0 0 1 0 15"/><path d="M15 2.5a14 14 0 0 1 0 19"/></svg>
+      </span>
+      <span class="wordmark">tapsy</span>
+    </div>
+    <p class="tagline">Your socials, <span>one tap</span> away.</p>
+  </div>
+
+  <div class="services">
+    <span class="chip">NFC cards</span>
+    <span class="chip">Websites</span>
+  </div>
+
+  <div class="tap">
+    <div class="spot">
+      <div class="core">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7.5a6.5 6.5 0 0 1 0 9"/><path d="M11 4.5a11 11 0 0 1 0 15"/><path d="M15 2.5a14 14 0 0 1 0 19"/></svg>
+      </div>
+    </div>
+    <p>Tap here</p>
+  </div>
+
+  <div class="guide trim"></div><div class="guide safe"></div>
+</section>
+
+<p class="label">BACK · 91.6 × 60 mm with bleed</p>
+<section class="face" id="back">
+  <div class="left">
+    <div class="mini">
+      <span class="mark">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7.5a6.5 6.5 0 0 1 0 9"/><path d="M11 4.5a11 11 0 0 1 0 15"/><path d="M15 2.5a14 14 0 0 1 0 19"/></svg>
+      </span>
+      <span class="wordmark">tapsy</span>
+    </div>
+    <h2>Tap or scan.<br><em>Instant follow.</em></h2>
+    <p class="sub">Custom NFC cards &amp; websites.</p>
+    <ul>
+      <li><span class="ic ig">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+      </span>@tapsy_dev_jl</li>
+      <li><span class="ic fb">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>
+      </span>Tapsy</li>
+      <li><span class="ic em">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>
+      </span>tapsy0327@gmail.com</li>
+    </ul>
+  </div>
+
+  <div class="right">
+    <div class="qrframe">
+      <div class="qr">
+        <img src="assets/qr-instagram-h.svg" alt="QR code to instagram.com/tapsy_dev_jl">
+        <div class="badge"><span>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+        </span></div>
+      </div>
+    </div>
+    <p class="scan">Scan to follow</p>
+    <p class="tl">Isang tap lang, mutuals na kayo.</p>
+  </div>
+
+  <div class="bar"></div>
+  <div class="guide trim"></div><div class="guide safe"></div>
+</section>
+
+</body>
+</html>

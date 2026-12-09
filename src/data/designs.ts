@@ -80,6 +80,15 @@ export const designs: Design[] = [
     blurb: 'Facebook blue, your profile and a QR to add you.',
   },
   {
+    id: 'tapsy-business',
+    name: 'Tapsy business card',
+    category: 'personal',
+    front: a('tapsy-card-front'),
+    back: a('tapsy-card-back'),
+    orientation: 'landscape',
+    blurb: 'Our own card: bold logo up front, QR and contacts on the back.',
+  },
+  {
     id: 'pro',
     name: 'Pro business card',
     category: 'personal',
