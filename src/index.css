@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-ink-2: #1a1a1a;
+  --color-ink-3: #242424;
+  --color-off: #fafafa;
+  --color-mute-dark: #a3a3a3;
+  --color-mute-light: #555555;
+  --color-pink: #ff5c9a;
+  --color-fb: #0866ff;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid #ff5c9a;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@utility ig-gradient {
+  background-image: linear-gradient(90deg, #e8308c 0%, #f7317b 35%, #fd5949 70%, #fcaf45 100%);
+}
+@utility ig-text {
+  background-image: linear-gradient(90deg, #e8308c 0%, #f7317b 35%, #fd5949 70%, #fcaf45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Buttons lift slightly on hover */
+@utility lift {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, color 160ms ease;
+  &:hover { transform: translateY(-2px); }
+  &:active { transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover { transform: none; }
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ── 3D card spin ───────────────────────────────── */
+@keyframes tapsy-spin {
+  from { transform: rotateX(6deg) rotateY(0); }
+  to { transform: rotateX(6deg) rotateY(360deg); }
+}
+.card-spin {
+  animation: tapsy-spin 8s linear infinite;
+}
+
+/* ── How it works: phone tap loop ───────────────── */
+@keyframes phone-tap {
+  0%, 10% { transform: translate(70px, -40px) rotate(14deg); opacity: 0; }
+  22% { opacity: 1; }
+  40%, 70% { transform: translate(10px, -6px) rotate(4deg); opacity: 1; }
+  85%, 100% { transform: translate(70px, -40px) rotate(14deg); opacity: 0; }
+}
+@keyframes tap-ring {
+  0%, 38% { transform: scale(0.4); opacity: 0; }
+  45% { opacity: 0.9; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes toast-pop {
+  0%, 44% { transform: translateY(10px) scale(0.85); opacity: 0; }
+  50%, 76% { transform: translateY(0) scale(1); opacity: 1; }
+  84%, 100% { transform: translateY(-6px) scale(0.95); opacity: 0; }
+}
+.anim-phone { animation: phone-tap 4s ease-in-out infinite; }
+.anim-ring { animation: tap-ring 4s ease-out infinite; }
+.anim-toast { animation: toast-pop 4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-phone { animation: none; transform: translate(10px, -6px) rotate(4deg); }
+  .anim-ring { animation: none; opacity: 0; }
+  .anim-toast { animation: none; opacity: 1; }
+}
+
+/* Hide scrollbars on horizontal sliders but keep them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(4px);
+}
