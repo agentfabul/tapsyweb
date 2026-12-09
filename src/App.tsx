@@ -7,6 +7,7 @@ import { WebsiteServices } from './components/WebsiteServices'
 import { WhyTapsy } from './components/WhyTapsy'
 import { SeenOnInstagram } from './components/SeenOnInstagram'
 import { Pricing } from './components/Pricing'
+import { BusinessShowcase } from './components/BusinessShowcase'
 import { FAQ } from './components/FAQ'
 import { Testimonials } from './components/Testimonials'
 import { OrderSection } from './components/OrderSection'
@@ -33,6 +34,7 @@ export default function App() {
         <WhyTapsy />
         <SeenOnInstagram />
         <Pricing />
+        <BusinessShowcase />
         <FAQ />
         <Testimonials />
         <OrderSection />

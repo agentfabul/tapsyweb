@@ -15,6 +15,8 @@ export interface Card3DProps {
   active?: boolean
   /** Load the face images eagerly (above the fold) */
   priority?: boolean
+  /** portrait = 640×1000 personal cards, landscape = standard 85.6×54 mm business card */
+  orientation?: 'portrait' | 'landscape'
   className?: string
 }
 
@@ -49,6 +51,7 @@ export function Card3D({
   delay = 0,
   active = true,
   priority = false,
+  orientation = 'portrait',
   className = '',
 }: Card3DProps) {
   const reduced = useReducedMotion()
@@ -99,6 +102,8 @@ export function Card3D({
     setPlaying((p) => !p)
   }
 
+  const [imgW, imgH] = orientation === 'landscape' ? [1050, 663] : [640, 1000]
+
   const faces = (
     <>
       <div aria-hidden="true" style={layer(0, '#DADADA')} />
@@ -108,8 +113,8 @@ export function Card3D({
         <img
           src={front}
           alt={frontAlt}
-          width={640}
-          height={1000}
+          width={imgW}
+          height={imgH}
           draggable={false}
           loading={priority ? 'eager' : 'lazy'}
           {...{ fetchpriority: priority ? 'high' : 'auto' }}
@@ -121,8 +126,8 @@ export function Card3D({
         <img
           src={back}
           alt={backAlt}
-          width={640}
-          height={1000}
+          width={imgW}
+          height={imgH}
           draggable={false}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
@@ -132,7 +137,10 @@ export function Card3D({
     </>
   )
 
-  const size = 'h-[344px] w-[220px] sm:h-[400px] sm:w-[256px] lg:h-[450px] lg:w-[288px]'
+  const size =
+    orientation === 'landscape'
+      ? 'h-[196px] w-[310px] sm:h-[265px] sm:w-[420px] lg:h-[303px] lg:w-[480px]'
+      : 'h-[344px] w-[220px] sm:h-[400px] sm:w-[256px] lg:h-[450px] lg:w-[288px]'
 
   return (
     <div className={`flex flex-col items-center ${className}`}>
