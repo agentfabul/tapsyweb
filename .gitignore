@@ -2,3 +2,12 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# Sensitive / local-only files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+CLAUDE.md
+.claude/
