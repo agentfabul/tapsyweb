@@ -86,7 +86,7 @@ export const designs: Design[] = [
     front: a('tapsy-card-front'),
     back: a('tapsy-card-back'),
     orientation: 'landscape',
-    blurb: 'Our own card: bold logo up front, QR and contacts on the back.',
+    blurb: 'Our own card: bold logo up front, a QR to our website on the back.',
   },
   {
     id: 'pro',

@@ -76,7 +76,7 @@ export function BusinessShowcase() {
             front="/assets/tapsy-card-front.webp"
             back="/assets/tapsy-card-back.webp"
             frontAlt="Front of the Tapsy business card: tapsy logo, 'Your socials, one tap away.' and a Tap here spot"
-            backAlt="Back of the Tapsy business card: 'Tap or scan. Instant follow.', Instagram QR code, @tapsy_dev_jl, Facebook and email"
+            backAlt="Back of the Tapsy business card: 'Tap or scan. See our work.', a QR code to the Tapsy website, plus Instagram, Facebook and email"
             active={inView}
           />
           <p className="mt-3 text-xs font-medium text-mute-dark">
